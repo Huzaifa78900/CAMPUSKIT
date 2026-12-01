@@ -1,0 +1,245 @@
+.ck-dash-shell {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background-color: var(--ck-canvas);
+}
+
+.ck-dash-shell.collapsed {
+  grid-template-columns: 74px 1fr;
+}
+
+.ck-dash-sidebar {
+  background-color: var(--ck-white);
+  border-right: 1px solid var(--ck-border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ck-dash-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 16px;
+  border-bottom: 1px solid var(--ck-border);
+  margin-bottom: 8px;
+}
+
+.ck-dash-role-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ck-navy);
+}
+
+.ck-dash-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ck-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ck-dash-nav-btn:hover {
+  background-color: var(--ck-canvas);
+  color: var(--ck-navy);
+}
+
+.ck-dash-nav-btn.active {
+  background-color: var(--ck-light-teal-soft);
+  color: var(--ck-teal);
+  font-weight: 700;
+}
+
+.ck-dash-main {
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+.ck-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.ck-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ck-kpi-card {
+  background-color: var(--ck-white);
+  border: 1px solid var(--ck-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ck-kpi-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ck-text-secondary);
+}
+
+.ck-kpi-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-weight: 700;
+  color: var(--ck-navy);
+  word-break: break-word;
+}
+
+.ck-kpi-sub {
+  font-size: 12px;
+  color: var(--ck-teal);
+  font-weight: 500;
+}
+
+.ck-panel {
+  background-color: var(--ck-white);
+  border: 1px solid var(--ck-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 24px;
+  min-width: 0;
+}
+
+.ck-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.ck-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 190px;
+  padding-top: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ck-chart-col {
+  flex: 1;
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.ck-chart-bar {
+  width: 100%;
+  max-width: 44px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--ck-teal);
+  transition: height 280ms var(--ease-out);
+}
+
+.ck-chart-label {
+  font-size: 12px;
+  color: var(--ck-text-secondary);
+}
+
+@media (max-width: 1080px) {
+  .ck-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ck-dash-shell,
+  .ck-dash-shell.collapsed {
+    grid-template-columns: 1fr;
+  }
+  .ck-dash-sidebar {
+    position: sticky;
+    top: 70px;
+    z-index: 30;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-right: none;
+    border-bottom: 1px solid var(--ck-border);
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  .ck-dash-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .ck-dash-sidebar-head {
+    display: none;
+  }
+  .ck-dash-nav-btn {
+    width: auto;
+    flex-shrink: 0;
+    margin-top: 0 !important;
+    padding: 9px 12px;
+    min-height: 40px;
+  }
+  .ck-dash-main {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ck-dash-sidebar {
+    top: 62px;
+    padding: 8px 12px;
+  }
+  .ck-dash-main {
+    padding: 16px 12px;
+  }
+  .ck-dash-header {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .ck-panel {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .ck-kpi-grid {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ck-kpi-card {
+    padding: 14px 15px;
+  }
+  .ck-chart-bars {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 440px) {
+  .ck-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

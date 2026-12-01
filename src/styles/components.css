@@ -1,0 +1,537 @@
+/* ==================== BUTTONS ==================== */
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ck-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ck-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ck-btn--primary {
+  background-color: var(--ck-teal);
+  color: var(--ck-white);
+}
+
+.ck-btn--primary:hover:not(:disabled) {
+  background-color: var(--ck-teal-hover);
+  box-shadow: 0 4px 12px rgba(18, 140, 126, 0.24);
+}
+
+.ck-btn--navy {
+  background-color: var(--ck-navy);
+  color: var(--ck-white);
+}
+
+.ck-btn--navy:hover:not(:disabled) {
+  background-color: var(--ck-navy-deep);
+}
+
+.ck-btn--outline {
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  border-color: var(--ck-border-strong);
+}
+
+.ck-btn--outline:hover:not(:disabled) {
+  background-color: var(--ck-canvas);
+  border-color: var(--ck-navy);
+}
+
+.ck-btn--ghost {
+  background-color: transparent;
+  color: var(--ck-text-secondary);
+}
+
+.ck-btn--ghost:hover:not(:disabled) {
+  background-color: var(--ck-surface-muted);
+  color: var(--ck-navy);
+}
+
+.ck-btn--danger {
+  background-color: var(--ck-danger);
+  color: var(--ck-white);
+}
+
+.ck-btn--sm {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.ck-btn--lg {
+  min-height: 46px;
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.ck-btn--full {
+  width: 100%;
+}
+
+/* ==================== CARDS ==================== */
+.ck-card {
+  background-color: var(--ck-white);
+  border: 1px solid var(--ck-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-width: 0;
+  transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+}
+
+.ck-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--ck-border-strong);
+}
+
+.ck-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--ck-surface-muted);
+  overflow: hidden;
+}
+
+.ck-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms var(--ease-out);
+}
+
+.ck-card--interactive:hover .ck-card-media img {
+  transform: scale(1.03);
+}
+
+.ck-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ck-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ck-text-secondary);
+  flex-wrap: wrap;
+}
+
+.ck-card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ck-navy);
+  line-height: 1.3;
+}
+
+.ck-card-desc {
+  font-size: 13.5px;
+  color: var(--ck-text-secondary);
+  line-height: 1.5;
+}
+
+.ck-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ck-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ck-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ck-navy);
+}
+
+.ck-price-old {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ck-text-secondary);
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* ==================== FORMS & INPUTS ==================== */
+.ck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ck-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ck-navy);
+}
+
+.ck-input,
+.ck-select,
+.ck-textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--ck-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  font-size: 14px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ck-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.ck-input:focus,
+.ck-select:focus,
+.ck-textarea:focus {
+  outline: none;
+  border-color: var(--ck-teal);
+  box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.14);
+}
+
+.ck-field-error {
+  font-size: 12.5px;
+  color: var(--ck-danger);
+  font-weight: 500;
+}
+
+/* ==================== SEGMENTED TABS / FILTERS ==================== */
+.ck-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--ck-surface-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ck-border);
+  flex-wrap: wrap;
+}
+
+.ck-tab {
+  padding: 7px 14px;
+  border: none;
+  background: transparent;
+  color: var(--ck-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ck-tab:hover {
+  color: var(--ck-navy);
+}
+
+.ck-tab.active {
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== STATUS TEXT & INDICATORS (NO HUE-ONLY) ==================== */
+.ck-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.ck-status--success {
+  color: var(--ck-success);
+  background-color: var(--ck-success-bg);
+}
+
+.ck-status--warning {
+  color: var(--ck-warning);
+  background-color: var(--ck-warning-bg);
+}
+
+.ck-status--danger {
+  color: var(--ck-danger);
+  background-color: var(--ck-danger-bg);
+}
+
+.ck-status--neutral {
+  color: var(--ck-navy);
+  background-color: var(--ck-surface-muted);
+}
+
+/* ==================== MODAL & DRAWER ==================== */
+.ck-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(19, 34, 56, 0.52);
+  backdrop-filter: blur(3px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: ckFadeIn 160ms var(--ease-out);
+}
+
+.ck-modal {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--ck-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--ck-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.ck-modal-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--ck-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ck-modal-body {
+  padding: 22px;
+}
+
+.ck-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(19, 34, 56, 0.45);
+  z-index: 70;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ck-drawer {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background-color: var(--ck-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== SKELETON & EMPTY STATE ==================== */
+.ck-skeleton {
+  background: linear-gradient(90deg, #edf2f7 25%, #f8fafc 50%, #edf2f7 75%);
+  background-size: 200% 100%;
+  animation: ckShimmer 1.4s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+.ck-empty {
+  text-align: center;
+  padding: 48px 24px;
+  border: 1px dashed var(--ck-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--ck-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==================== IMAGE FALLBACK ==================== */
+.ck-img-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--ck-light-teal-soft), #e6eef5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: var(--ck-navy);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==================== TABLES ==================== */
+.ck-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ck-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--ck-white);
+}
+
+.ck-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ck-table th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ck-text-secondary);
+  background-color: var(--ck-canvas);
+  border-bottom: 1px solid var(--ck-border);
+  white-space: nowrap;
+}
+
+.ck-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ck-border);
+  vertical-align: middle;
+}
+
+.ck-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ck-table tr:hover td {
+  background-color: #fafcfd;
+}
+
+/* ==================== TOAST & DROPDOWN ==================== */
+.ck-toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.ck-toast {
+  background-color: var(--ck-navy);
+  color: var(--ck-white);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: ckFadeIn 180ms var(--ease-out);
+}
+
+.ck-toast--success {
+  border-bottom: 3px solid var(--ck-teal);
+}
+
+.ck-toast--error {
+  border-bottom: 3px solid var(--ck-danger);
+}
+
+.ck-dropdown-wrap {
+  position: relative;
+}
+
+.ck-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background-color: var(--ck-white);
+  border: 1px solid var(--ck-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 55;
+  overflow: hidden;
+  animation: ckFadeIn 150ms var(--ease-out);
+}
+
+@media (max-width: 768px) {
+  .ck-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ck-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ck-card-body {
+    padding: 15px;
+  }
+  .ck-backdrop {
+    padding: 12px;
+  }
+  .ck-modal {
+    max-height: 92vh;
+  }
+  .ck-modal-header,
+  .ck-modal-body {
+    padding: 14px 16px;
+  }
+  .ck-drawer {
+    max-width: 100%;
+  }
+  .ck-table th,
+  .ck-table td {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+  .ck-toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+  .ck-dropdown-menu {
+    position: fixed;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    width: auto !important;
+    max-width: none;
+    z-index: 80;
+  }
+}

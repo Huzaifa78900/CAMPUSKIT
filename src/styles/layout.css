@@ -1,0 +1,438 @@
+.ck-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.ck-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.ck-section--tinted {
+  background-color: var(--ck-canvas);
+  border-top: 1px solid var(--ck-border);
+  border-bottom: 1px solid var(--ck-border);
+}
+
+.ck-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.ck-section-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ck-teal);
+  margin-bottom: 6px;
+}
+
+.ck-section-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ck-section-subtitle {
+  font-size: 15px;
+  color: var(--ck-text-secondary);
+  margin-top: 8px;
+  max-width: 600px;
+}
+
+/* ==================== NAVBAR (3-ZONE CONTRACT) ==================== */
+.ck-promo-strip {
+  background-color: var(--ck-navy);
+  color: var(--ck-white);
+  font-size: 13px;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 36px;
+  text-align: center;
+}
+
+.ck-promo-strip-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ck-yellow);
+}
+
+.ck-promo-strip-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2px 6px;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ck-navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ck-border);
+}
+
+.ck-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  height: 70px;
+}
+
+.ck-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ck-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ck-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--ck-navy);
+  color: var(--ck-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ck-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ck-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.ck-nav-link:hover,
+.ck-nav-link.active {
+  color: var(--ck-navy);
+}
+
+.ck-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--ck-teal);
+  border-radius: 2px;
+}
+
+.ck-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ck-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ck-border);
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ck-icon-btn:hover {
+  background-color: var(--ck-canvas);
+  border-color: var(--ck-border-strong);
+}
+
+.ck-icon-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background-color: var(--ck-teal);
+  color: var(--ck-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-mobile-toggle {
+  display: none;
+}
+
+.ck-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--ck-border);
+  background-color: var(--ck-white);
+  padding: 12px 16px 20px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.ck-mobile-drawer.open {
+  display: block;
+}
+
+.ck-mobile-drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ck-navy);
+  transition: background-color var(--transition-fast);
+}
+
+.ck-mobile-drawer-link:hover,
+.ck-mobile-drawer-link.active {
+  background-color: var(--ck-light-teal-soft);
+  color: var(--ck-teal);
+}
+
+/* ==================== GRIDS ==================== */
+.ck-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ck-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ck-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ck-grid-2 > *,
+.ck-grid-3 > *,
+.ck-grid-4 > * {
+  min-width: 0;
+}
+
+/* ==================== FOOTER ==================== */
+.ck-footer {
+  background-color: var(--ck-navy);
+  color: rgba(255, 255, 255, 0.84);
+  padding-top: 64px;
+  padding-bottom: 32px;
+}
+
+.ck-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ck-footer-brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ck-white);
+  margin-bottom: 10px;
+}
+
+.ck-footer-tagline {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ck-yellow);
+  margin-bottom: 12px;
+}
+
+.ck-footer-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 320px;
+}
+
+.ck-footer-heading {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ck-white);
+  margin-bottom: 16px;
+}
+
+.ck-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.ck-footer-links a {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color var(--transition-fast);
+}
+
+.ck-footer-links a:hover {
+  color: var(--ck-white);
+}
+
+.ck-footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1080px) {
+  .ck-navbar {
+    gap: 16px;
+  }
+  .ck-nav-links {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ck-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ck-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ck-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 960px) {
+  .ck-nav-links {
+    display: none;
+  }
+  .ck-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .ck-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .ck-promo-strip {
+    font-size: 12px;
+    padding: 6px 12px;
+    gap: 8px;
+    line-height: 1.35;
+  }
+  .ck-navbar {
+    height: 62px;
+    gap: 10px;
+  }
+  .ck-brand {
+    font-size: 18.5px;
+    gap: 8px;
+  }
+  .ck-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .ck-nav-actions {
+    gap: 6px;
+  }
+  .ck-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .ck-section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .ck-section-header {
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  .ck-grid-2,
+  .ck-grid-3,
+  .ck-grid-4,
+  .ck-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ck-footer {
+    padding-top: 42px;
+    padding-bottom: 24px;
+  }
+  .ck-footer-grid {
+    padding-bottom: 28px;
+  }
+  .ck-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ck-brand {
+    font-size: 16.5px;
+    gap: 7px;
+  }
+  .ck-nav-login-btn {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+  .ck-account-name-label {
+    display: none;
+  }
+}

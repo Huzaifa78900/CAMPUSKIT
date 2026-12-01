@@ -1,0 +1,6 @@
+{
+  "name": "CampusKit",
+  "description": "Buy Less. Rent More. Study Better. University student platform for buying products, renting equipment, ordering campus services, and purchasing academic bundles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

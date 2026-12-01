@@ -1,0 +1,795 @@
+.ck-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  background-color: var(--ck-white);
+}
+
+/* ==================== LEFT ANIMATED CAMPUSKIT STAGE ==================== */
+.ck-auth-visual {
+  position: relative;
+  background: linear-gradient(155deg, #132238 0%, #1b2f4b 56%, #143d46 100%);
+  color: var(--ck-white);
+  padding: 40px 44px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Subtle architectural grid lines */
+.ck-auth-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(207, 233, 229, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 233, 229, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9), transparent 80%);
+  pointer-events: none;
+}
+
+.ck-auth-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.ck-auth-shape--teal {
+  width: 440px;
+  height: 440px;
+  background-color: var(--ck-teal);
+  top: -140px;
+  right: -130px;
+  animation: ckDriftA 11s ease-in-out infinite alternate;
+}
+
+.ck-auth-shape--yellow {
+  width: 300px;
+  height: 300px;
+  background-color: var(--ck-yellow);
+  bottom: -95px;
+  left: -95px;
+  animation: ckDriftB 13s ease-in-out infinite alternate;
+}
+
+.ck-auth-shape--pink {
+  width: 190px;
+  height: 190px;
+  background-color: var(--ck-pink);
+  bottom: 24%;
+  right: 8%;
+  animation: ckDriftA 9s ease-in-out infinite alternate-reverse;
+}
+
+.ck-auth-shape--orange {
+  width: 120px;
+  height: 120px;
+  background-color: var(--ck-orange);
+  top: 32%;
+  left: 8%;
+  opacity: 0.14;
+  animation: ckDriftB 8s ease-in-out infinite alternate;
+}
+
+.ck-auth-top {
+  position: relative;
+  z-index: 2;
+}
+
+.ck-auth-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ck-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ck-white);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ck-auth-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(207, 233, 229, 0.22);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ck-light-teal);
+}
+
+.ck-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+  animation: ckPulseDot 2s ease-out infinite;
+}
+
+.ck-auth-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  margin-top: 28px;
+}
+
+.ck-auth-tagline {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ck-yellow);
+  margin-bottom: 10px;
+}
+
+.ck-auth-hero-copy h1 {
+  color: var(--ck-white);
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.14;
+}
+
+.ck-auth-sub {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14.5px;
+  line-height: 1.58;
+}
+
+/* ==================== LIVE ANIMATED ORBIT & FLOATING CARDS ==================== */
+.ck-auth-stage {
+  position: relative;
+  z-index: 2;
+  height: 335px;
+  margin: 22px 0 14px;
+}
+
+.ck-stage-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  margin-top: -130px;
+  margin-left: -130px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(207, 233, 229, 0.24);
+  animation: ckSpinSlow 28s linear infinite;
+  pointer-events: none;
+}
+
+.ck-stage-orbit-ring::before,
+.ck-stage-orbit-ring::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ck-stage-orbit-ring::before {
+  top: -5px;
+  left: 50%;
+  background-color: var(--ck-yellow);
+  box-shadow: 0 0 12px rgba(249, 213, 110, 0.65);
+}
+
+.ck-stage-orbit-ring::after {
+  bottom: -5px;
+  left: 50%;
+  background-color: var(--ck-pink);
+  box-shadow: 0 0 12px rgba(255, 111, 181, 0.65);
+}
+
+.ck-stage-orbit-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 184px;
+  height: 184px;
+  margin-top: -92px;
+  margin-left: -92px;
+  border-radius: 50%;
+  border: 1px solid rgba(18, 140, 126, 0.35);
+  animation: ckSpinSlow 19s linear infinite reverse;
+  pointer-events: none;
+}
+
+/* Floating SVG Academic Emblems */
+.ck-float-emblem {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.ck-float-emblem--pen {
+  top: 48%;
+  left: 2%;
+  color: var(--ck-light-teal);
+  animation: ckFloatTilt 4.8s ease-in-out infinite;
+}
+
+.ck-float-emblem--cam {
+  top: 44%;
+  right: 2%;
+  color: var(--ck-yellow);
+  animation: ckFloatTilt 5.4s ease-in-out 0.7s infinite reverse;
+}
+
+/* Floating CampusKit Feature Cards */
+.ck-float-item {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ck-white);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.ck-float-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ck-float-item--calc {
+  top: 6px;
+  left: 2%;
+  animation: ckFloatSlow 5.2s ease-in-out infinite;
+}
+
+.ck-float-item--book {
+  top: 12px;
+  right: 3%;
+  animation: ckFloatSlow 6.1s ease-in-out 0.6s infinite;
+}
+
+.ck-float-item--grad {
+  bottom: 10px;
+  left: 4%;
+  animation: ckFloatSlow 5.8s ease-in-out 1.1s infinite;
+}
+
+.ck-float-item--bag {
+  bottom: 6px;
+  right: 3%;
+  animation: ckFloatSlow 6.4s ease-in-out 0.3s infinite;
+}
+
+/* Center Rotating Live Spotlight Card */
+.ck-float-preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  border-radius: 16px;
+  padding: 16px 18px;
+  width: 268px;
+  box-shadow: 0 22px 46px rgba(8, 17, 31, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: ckCenterFloat 6.6s ease-in-out infinite;
+  z-index: 3;
+}
+
+.ck-float-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ck-float-preview-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ck-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ck-float-preview-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--ck-light-teal-soft);
+  color: var(--ck-teal);
+}
+
+.ck-float-preview-body {
+  animation: ckSlideSwap 320ms var(--ease-out);
+}
+
+.ck-float-preview-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ck-navy);
+  margin-bottom: 4px;
+}
+
+.ck-float-preview-meta {
+  font-size: 12px;
+  color: var(--ck-text-secondary);
+  margin-bottom: 8px;
+}
+
+.ck-float-preview-price {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ck-navy);
+}
+
+.ck-stage-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.ck-stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background-color: var(--ck-border-strong);
+  transition: width 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.ck-stage-dot.active {
+  width: 18px;
+  background-color: var(--ck-teal);
+}
+
+/* Bottom Trust & Hubs Strip */
+.ck-auth-bottom-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+  flex-wrap: wrap;
+}
+
+.ck-auth-perks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ck-auth-perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==================== RIGHT INTERACTIVE FORM PANE ==================== */
+.ck-auth-form-pane {
+  padding: 32px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(207, 233, 229, 0.48), transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(249, 213, 110, 0.22), transparent 40%),
+    var(--ck-canvas);
+}
+
+.ck-auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 485px;
+  background-color: var(--ck-white);
+  border: 1px solid var(--ck-border);
+  border-radius: 20px;
+  padding: 30px 30px 26px;
+  box-shadow: 0 20px 50px rgba(27, 47, 75, 0.08);
+  overflow: hidden;
+  animation: ckFadeIn 240ms var(--ease-out);
+}
+
+.ck-auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ck-navy) 0%, var(--ck-teal) 45%, var(--ck-yellow) 78%, var(--ck-pink) 100%);
+}
+
+.ck-auth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background-color: var(--ck-surface-muted);
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.ck-auth-switch button {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ck-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ck-auth-switch button.active {
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  box-shadow: 0 3px 10px rgba(27, 47, 75, 0.08);
+}
+
+.ck-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: ckFormSlide 260ms var(--ease-out);
+}
+
+.ck-auth-card .ck-input:focus {
+  border-color: var(--ck-teal);
+  box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.14);
+}
+
+.ck-password-wrap {
+  position: relative;
+}
+
+.ck-password-wrap .ck-input {
+  padding-right: 44px;
+}
+
+.ck-password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--ck-text-secondary);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.ck-password-toggle:hover {
+  background-color: var(--ck-surface-muted);
+  color: var(--ck-navy);
+}
+
+.ck-google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ck-border-strong);
+  background-color: var(--ck-white);
+  color: var(--ck-navy);
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ck-google-btn:hover:not(:disabled) {
+  border-color: var(--ck-navy);
+  background-color: var(--ck-canvas);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ck-google-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ck-divider-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ck-text-secondary);
+  margin: 2px 0;
+}
+
+.ck-divider-or::before,
+.ck-divider-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--ck-border);
+}
+
+.ck-avatar-upload-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 13px;
+  border: 1.5px dashed var(--ck-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ck-text-secondary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ck-avatar-upload-box:hover {
+  border-color: var(--ck-teal);
+  background-color: var(--ck-light-teal-soft);
+}
+
+.ck-avatar-mini-preview {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--ck-teal);
+}
+
+.ck-pass-meter {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--ck-surface-muted);
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.ck-pass-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes ckFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes ckCenterFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 9px));
+  }
+}
+
+@keyframes ckFloatTilt {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes ckSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ckPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes ckSlideSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ckFormSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ckDriftA {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-18px, 16px) scale(1.06);
+  }
+}
+
+@keyframes ckDriftB {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(20px, -14px) scale(1.05);
+  }
+}
+
+@media (max-width: 980px) {
+  .ck-auth-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ck-auth-visual {
+    padding: 24px 20px 22px;
+    gap: 16px;
+  }
+  .ck-auth-hero-copy {
+    margin-top: 18px;
+    max-width: 100%;
+  }
+  .ck-auth-hero-copy h1 {
+    font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+  }
+  .ck-auth-stage {
+    height: auto;
+    margin: 6px 0 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ck-float-emblem,
+  .ck-stage-orbit-ring,
+  .ck-stage-orbit-inner {
+    display: none;
+  }
+  .ck-float-preview {
+    grid-column: 1 / -1;
+    order: -1;
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    padding: 15px 16px;
+    animation: none;
+  }
+  .ck-float-item {
+    position: static;
+    width: 100%;
+    max-width: none;
+    padding: 10px 12px;
+    gap: 10px;
+    animation: ckFloatSlow 5.5s ease-in-out infinite;
+  }
+  .ck-float-item--book {
+    animation-delay: 0.4s;
+  }
+  .ck-float-item--grad {
+    animation-delay: 0.8s;
+  }
+  .ck-float-item--bag {
+    animation-delay: 1.2s;
+  }
+  .ck-auth-form-pane {
+    padding: 24px 16px 40px;
+  }
+  .ck-auth-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ck-auth-visual {
+    padding: 18px 14px 18px;
+  }
+  .ck-auth-brand {
+    font-size: 19px;
+  }
+  .ck-auth-live-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  .ck-auth-hero-copy {
+    margin-top: 14px;
+  }
+  .ck-auth-sub {
+    font-size: 13.5px;
+  }
+  .ck-auth-stage {
+    gap: 8px;
+  }
+  .ck-float-item {
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+  .ck-float-icon-badge {
+    width: 30px;
+    height: 30px;
+  }
+  .ck-auth-bottom-strip {
+    padding-top: 12px;
+    font-size: 11.5px;
+    gap: 8px;
+  }
+  .ck-auth-form-pane {
+    padding: 18px 12px 32px;
+  }
+  .ck-auth-card {
+    padding: 20px 15px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ck-auth-stage {
+    grid-template-columns: 1fr;
+  }
+}
